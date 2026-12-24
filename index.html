@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alevi Ansiklopedisi Okuyucu</title>
+<meta name="claude:search" content="Alevi Ansiklopedisi maddelerini telefonda aramak, alfabetik dizinde ve kategorilerde gezmek için mobil bir okuyucu uygulaması. Rastgele madde, günün maddesi, favoriler ve okuma geçmişi sunar, maddeleri ansiklopedinin kendi sitesinde açar. Koyu kırmızı ve kömür renkli, altta sekme çubuğu olan bir ansiklopedi uygulaması görünümündedir.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@600;700&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#161414);--ink:light-dark(#1c1a1a,#f1ece6);--mute:light-dark(#5f5755,#b9aea8);
+--red:light-dark(#a3191f,#d8453f);--band:light-dark(#a3191f,#4a1012);--char:light-dark(#201d1d,#0d0c0c);
+--gold:#d9a441;--line:light-dark(#e7e1dd,#2f2a28);--card:light-dark(#f6f2ef,#211e1d);--fs:17px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs)/1.55 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip;padding-bottom:76px}
+h1,h2,h3{font-family:Alegreya,Georgia,serif;line-height:1.1;margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+header.top{background:var(--char);color:#f4ede6;position:sticky;top:0;z-index:5}
+header.top .wrap{display:flex;align-items:center;gap:12px;height:56px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Alegreya,serif;font-weight:700;font-size:19px;letter-spacing:.01em}
+.brand svg{width:30px;height:30px;flex:none}
+.top .sp{flex:1}
+.ib{background:none;border:0;min-width:44px;height:44px;border-radius:22px;display:grid;place-items:center;color:#f4ede6}
+.ib svg{width:22px;height:22px}
+.hero{background:var(--band);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{position:relative;padding-top:28px;padding-bottom:30px;min-height:300px;display:flex;flex-direction:column;justify-content:flex-end;gap:14px}
+.hero .rose{position:absolute;right:-90px;top:-70px;width:420px;height:420px;opacity:.9;pointer-events:none}
+.hero h1{font-size:clamp(34px,8vw,52px);max-width:12ch}
+.hero p{margin:0;max-width:34ch;color:#f6dcd8}
+.sbox{display:flex;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 6px 24px #0004;max-width:560px}
+.sbox input{flex:1;border:0;padding:14px 16px;font:16px "Alegreya Sans",sans-serif;color:#1c1a1a;background:#fff;outline:0;min-height:52px}
+.sbox button{border:0;background:var(--gold);color:#1c1a1a;padding:0 18px;font-weight:700}
+.stats{display:flex;gap:22px;flex-wrap:wrap;font-size:15px;color:#f6dcd8}
+.stats b{display:block;font-family:Alegreya,serif;font-size:28px;color:#fff;line-height:1}
+section{padding:26px 0 6px}
+.sh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:12px}
+.sh h2{font-size:24px}
+.sh a,.sh button{font-size:15px;color:var(--red);text-decoration:none;background:none;border:0;padding:8px 0;font-weight:700}
+.today{display:block;background:var(--char);color:#f4ede6;border-radius:16px;padding:20px;text-decoration:none;border:0;width:100%;text-align:start}
+.today small{color:var(--gold);font-weight:700;font-size:14px}
+.today h3{font-size:clamp(24px,5.5vw,34px);margin:6px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:13px;padding:3px 10px;border-radius:99px;background:var(--card);color:var(--mute);border:1px solid var(--line)}
+.today .chip{background:#ffffff14;color:#e9dcd3;border-color:#ffffff22}
+.list{list-style:none;margin:0;padding:0}
+.item{display:flex;align-items:center;gap:12px;width:100%;text-align:start;background:none;border:0;border-bottom:1px solid var(--line);padding:13px 2px;min-height:56px}
+.item .t{flex:1;font-weight:500;line-height:1.3}
+.item .m{display:block;font-size:13px;color:var(--mute);margin-top:3px;font-weight:400}
+.item .ini{flex:none;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-family:Alegreya,serif;font-weight:700;font-size:20px;color:#fff;background:var(--red)}
+.cats{display:grid;gap:8px}
+.cat{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-align:start;min-height:56px}
+.cat .bar{grid-column:1/-1;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.cat .bar i{display:block;height:100%;background:var(--red)}
+.cat b{font-weight:500}.cat span{color:var(--mute);font-size:15px}
+.cat.on{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
+.letters{display:flex;gap:4px;overflow-x:auto;padding:6px 0 10px;position:sticky;top:56px;background:var(--bg);z-index:3}
+.letters button{flex:none;min-width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:700}
+.letters button:disabled{opacity:.3}
+.lhead{font-family:Alegreya,serif;font-size:28px;color:var(--red);padding:16px 0 2px;scroll-margin-top:110px}
+.search-in{position:sticky;top:56px;background:var(--bg);padding:12px 0;z-index:3}
+.search-in .sbox{max-width:none;box-shadow:none;border:2px solid var(--red)}
+.hint{color:var(--mute);font-size:15px}
+mark{background:light-dark(#f7e2a8,#5a4513);color:inherit;border-radius:3px}
+.empty{padding:30px 0;color:var(--mute)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:700;text-decoration:none;font-size:16px}
+.btn.pri{background:var(--red);border-color:var(--red);color:#fff}
+.btn svg{width:20px;height:20px}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));z-index:6;padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 9px;font-size:12px;text-decoration:none;color:var(--mute);min-height:60px}
+nav.tabs a svg{width:24px;height:24px}
+nav.tabs a.on{color:var(--red);font-weight:700}
+.view{display:none}.view.on{display:block}
+.sheet{position:fixed;inset:0;z-index:10;display:none}
+.sheet.on{display:block}
+.sheet .bd{position:absolute;inset:0;background:#000a}
+.sheet .pn{position:absolute;left:0;right:0;bottom:0;max-height:88vh;overflow:auto;background:var(--bg);border-radius:20px 20px 0 0;padding:10px 18px 24px;max-width:720px;margin:0 auto}
+.grab{width:44px;height:5px;border-radius:3px;background:var(--line);margin:4px auto 12px}
+.pn h2{font-size:clamp(26px,6vw,34px);margin:4px 0 8px}
+.pn .meta{color:var(--mute);font-size:15px;margin-bottom:12px}
+.pn h4{margin:20px 0 6px;font-size:15px;color:var(--mute);font-weight:700}
+.note{font-size:14px;color:var(--mute);border-inline-start:3px solid var(--gold);padding:6px 10px;margin-top:16px;background:var(--card);border-radius:0 8px 8px 0}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--char);color:#fff;padding:10px 16px;border-radius:10px;font-size:15px;z-index:20;display:none}
+.seg{display:flex;gap:6px}
+.seg button{min-width:52px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:700}
+.seg button.on{background:var(--red);color:#fff;border-color:var(--red)}
+footer{padding:30px 0 20px;color:var(--mute);font-size:14px}
+@media(min-width:900px){.cats{grid-template-columns:repeat(2,minmax(0,1fr))}.split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px}}
+@media(prefers-reduced-motion:no-preference){.sheet.on .pn{animation:up .22s ease-out}@keyframes up{from{transform:translateY(40px);opacity:.4}}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="#kesfet"><svg viewBox="-50 -50 100 100" aria-hidden="true"><g fill="none" stroke="#d9a441" stroke-width="4"><rect x="-30" y="-30" width="60" height="60"/><rect x="-30" y="-30" width="60" height="60" transform="rotate(45)"/><circle r="11"/></g></svg>Alevi Ansiklopedisi</a>
+<span class="sp"></span>
+<button class="ib" id="rnd" aria-label="Rastgele madde" title="Rastgele madde"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg></button>
+</div></header>
+
+<main>
+<div class="view" id="v-kesfet">
+<div class="hero"><svg class="rose" viewBox="-100 -100 200 200" aria-hidden="true" id="rose"></svg>
+<div class="wrap">
+<h1>Alevi Ansiklopedisi, cebinde</h1>
+<p>Maddeleri ara, alfabetik dizinde ve konulara göre gez, beğendiklerini kaydet.</p>
+<form class="sbox" id="hs" role="search"><input id="hq" type="search" placeholder="Madde ara: Hızır, cem, Dersim…" aria-label="Madde ara" autocomplete="off"><button type="submit">Ara</button></form>
+<div class="stats" id="stats"></div>
+</div></div>
+<div class="wrap">
+<div class="split">
+<section><div class="sh"><h2>Günün maddesi</h2></div><button class="today" id="today"></button></section>
+<section><div class="sh"><h2>Son eklenenler</h2><a href="#dizin">Tümü</a></div><ul class="list" id="recent"></ul></section>
+</div>
+<section><div class="sh"><h2>Konular</h2><a href="#kategoriler">Hepsi</a></div><div class="cats" id="homecats"></div></section>
+<section id="contsec" hidden><div class="sh"><h2>Son açtıkların</h2><a href="#kayitli">Geçmiş</a></div><ul class="list" id="cont"></ul></section>
+<footer>Bu uygulama Alevi Ansiklopedisi'nin madde dizinini gösterir. Madde metinleri, yazarları ve kaynakçası ansiklopedinin kendi sitesinde okunur: <a href="https://www.aleviansiklopedisi.com/" target="_blank" rel="noopener">aleviansiklopedisi.com</a>. Dizin 24 Aralık 2026'da sitenin açık API'sinden alındı (122 madde). Bu uygulama ansiklopedinin resmî uygulaması değildir.</footer>
+</div></div>
+
+<div class="view" id="v-ara"><div class="wrap">
+<form class="search-in" id="ss" role="search"><div class="sbox"><input id="sq" type="search" placeholder="Başlık ya da konu yaz" aria-label="Madde ara" autocomplete="off"><button type="submit">Ara</button></div></form>
+<div class="hint" id="shint"></div>
+<ul class="list" id="sres"></ul>
+<p class="hint" id="sfull"></p>
+</div></div>
+
+<div class="view" id="v-dizin"><div class="wrap">
+<section style="padding-bottom:0"><div class="sh"><h2>Alfabetik dizin</h2><span class="hint" id="dcount"></span></div></section>
+<div class="letters" id="letters"></div>
+<div id="alpha"></div>
+</div></div>
+
+<div class="view" id="v-kategoriler"><div class="wrap">
+<section><div class="sh"><h2>Konular</h2></div><div class="cats" id="allcats"></div></section>
+<section id="catsec" hidden><div class="sh"><h2 id="catname"></h2><a id="catsite" target="_blank" rel="noopener">Sitede gör</a></div><ul class="list" id="catlist"></ul></section>
+</div></div>
+
+<div class="view" id="v-kayitli"><div class="wrap">
+<section><div class="sh"><h2>Favoriler</h2><span class="hint" id="favn"></span></div><ul class="list" id="favs"></ul></section>
+<section><div class="sh"><h2>Okuma geçmişi</h2><button id="clr">Temizle</button></div><ul class="list" id="hist"></ul></section>
+<section><div class="sh"><h2>Yazı boyutu</h2></div><div class="seg" id="fs"><button data-s="15">A−</button><button data-s="17">A</button><button data-s="20">A+</button><button data-s="23">A++</button></div>
+<p class="hint">Görünüm telefonunun açık ya da koyu temasını izler.</p></section>
+<section><div class="sh"><h2>Ansiklopediden</h2></div>
+<div class="row">
+<a class="btn" href="https://www.aleviansiklopedisi.com/madde-indeksi/" target="_blank" rel="noopener">Madde indeksi</a>
+<a class="btn" href="https://www.aleviansiklopedisi.com/yol-onderlerinin-dilinden-alevilik-indeksi/" target="_blank" rel="noopener">Video indeksi</a>
+<a class="btn" href="https://www.aleviansiklopedisi.com/pirler-analar-listesi/" target="_blank" rel="noopener">Pirler / Analar</a>
+<a class="btn" href="https://www.aleviansiklopedisi.com/dersler/" target="_blank" rel="noopener">Dersler</a>
+<a class="btn" href="https://www.aleviansiklopedisi.com/ansiklopedi-hakkinda/" target="_blank" rel="noopener">Hakkında</a>
+</div></section>
+<footer>Favorilerin ve geçmişin yalnızca bu tarayıcıda saklanır.</footer>
+</div></div>
+</main>
+
+<nav class="tabs" id="tabs">
+<a href="#kesfet" data-v="kesfet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>Keşfet</a>
+<a href="#ara" data-v="ara"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Ara</a>
+<a href="#dizin" data-v="dizin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h10M4 12h16M4 18h12"/></svg>Dizin</a>
+<a href="#kategoriler" data-v="kategoriler"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Konular</a>
+<a href="#kayitli" data-v="kayitli"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Kayıtlı</a>
+</nav>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="bd" id="bd"></div><div class="pn" id="pn"></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="data.js"></script>
+<script>
+{
+const SITE='https://www.aleviansiklopedisi.com';
+const C=window.CATS,ITEMS=window.MADDELER.map(([id,d,t,c])=>({id,d,t,c}));
+const byId=new Map(ITEMS.map(m=>[m.id,m]));
+const $=s=>document.getElementById(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fold=s=>s.toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i').replace(/[’'`]/g,'').replace(/[^a-z0-9çğöşüx]+/g,' ').replace(/ç/g,'c').replace(/ğ/g,'g').replace(/ö/g,'o').replace(/ş/g,'s').replace(/ü/g,'u').trim();
+ITEMS.forEach(m=>{m.f=fold(m.t);m.cf=fold(m.c.map(i=>C[i].n).join(' '))});
+const coll=new Intl.Collator('tr',{sensitivity:'base'});
+const url=id=>`${SITE}/?post_type=maddeler&p=${id}`;
+const pdf=id=>`${SITE}/?post_id=${id}&lang=tr`;
+const MONTHS=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+const fdate=d=>{const[y,m,g]=d.split('-').map(Number);return `${g} ${MONTHS[m-1]} ${y}`};
+const store={get(k,v){try{return JSON.parse(localStorage.getItem(k))??v}catch(e){return v}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let fav=store.get('aa_fav',[]),hist=store.get('aa_hist',[]);
+const letterOf=t=>{let ch=t.trim()[0].toLocaleUpperCase('tr');return({'Â':'A','Ê':'E','É':'E','Î':'İ','Û':'U'})[ch]||ch};
+
+function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>e.style.display='none',2200)}
+function row(m,hl){
+ const t=hl?highlight(m.t,hl):esc(m.t);
+ return `<li><button class="item" data-id="${m.id}"><span class="ini">${esc(letterOf(m.t))}</span><span class="t">${t}<span class="m">${esc(m.c.map(i=>C[i].n).slice(0,2).join(' · '))}${m.c.length>2?' +'+(m.c.length-2):''}</span></span></button></li>`;
+}
+function highlight(t,q){
+ const toks=fold(q).split(' ').filter(Boolean);if(!toks.length)return esc(t);
+ let out='',i=0;
+ // walk characters, folding each, and mark runs matching a token start
+ const f=[...t].map(ch=>fold(ch)||' ');
+ const flat=f.join('');const marks=new Array(flat.length).fill(false);
+ toks.forEach(k=>{let p=flat.indexOf(k);while(p>-1){for(let j=p;j<p+k.length;j++)marks[j]=true;p=flat.indexOf(k,p+k.length)}});
+ let pos=0,open=false;[...t].forEach((ch,ix)=>{const len=f[ix].length;const on=marks.slice(pos,pos+len).some(Boolean);if(on&&!open){out+='<mark>';open=true}if(!on&&open){out+='</mark>';open=false}out+=esc(ch);pos+=len});
+ if(open)out+='</mark>';return out;
+}
+function search(q){
+ const toks=fold(q).split(' ').filter(Boolean);if(!toks.length)return[];
+ const res=[];
+ for(const m of ITEMS){let s=0,ok=true;
+  for(const k of toks){const words=m.f.split(' ');
+   if(words.some(w=>w.startsWith(k)))s+=m.f.startsWith(k)?5:3;else if(m.f.includes(k))s+=1;else if(m.cf.includes(k))s+=.5;else{ok=false;break}}
+  if(ok)res.push([s,m])}
+ return res.sort((a,b)=>b[0]-a[0]||coll.compare(a[1].t,b[1].t)).map(x=>x[1]);
+}
+
+/* rosette */
+{let g='';for(let i=0;i<12;i++)g+=`<path d="M0 -92 L14 -30 L0 -12 L-14 -30Z" transform="rotate(${i*30})" fill="${i%2?'#ffffff18':'#d9a44155'}"/>`;
+ g+='<circle r="58" fill="none" stroke="#ffffff30" stroke-width="2"/><circle r="30" fill="none" stroke="#d9a44190" stroke-width="3"/><circle r="8" fill="#d9a441"/>';
+ for(let i=0;i<12;i++)g+=`<circle cx="0" cy="-44" r="4" fill="#ffffff40" transform="rotate(${i*30+15})"/>`;
+ $('rose').innerHTML=g}
+
+/* home */
+const counts={};ITEMS.forEach(m=>m.c.forEach(i=>counts[i]=(counts[i]||0)+1));
+const catIds=Object.keys(C).map(Number).sort((a,b)=>counts[b]-counts[a]);
+const maxc=Math.max(...Object.values(counts));
+$('stats').innerHTML=`<span><b>${ITEMS.length}</b>madde</span><span><b>${catIds.length}</b>konu</span><span><b>${new Set(ITEMS.map(m=>letterOf(m.t))).size}</b>harf</span>`;
+const now=new Date();const dayN=Math.floor(new Date(now.getFullYear(),now.getMonth(),now.getDate()).getTime()/864e5);
+const todayM=[...ITEMS].sort((a,b)=>a.id-b.id)[dayN%ITEMS.length];
+$('today').dataset.id=todayM.id;
+$('today').innerHTML=`<small>${esc(now.toLocaleDateString('tr-TR',{day:'numeric',month:'long',weekday:'long'}))}</small><h3>${esc(todayM.t)}</h3><div class="chips">${todayM.c.map(i=>`<span class="chip">${esc(C[i].n)}</span>`).join('')}</div>`;
+const recent=[...ITEMS].sort((a,b)=>b.d.localeCompare(a.d)||b.id-a.id);
+$('recent').innerHTML=recent.slice(0,6).map(m=>row(m)).join('');
+const catBtn=(i,on)=>`<button class="cat${on?' on':''}" data-cat="${i}"><b>${esc(C[i].n)}</b><span>${counts[i]}</span><span class="bar"><i style="width:${(counts[i]/maxc*100).toFixed(1)}%"></i></span></button>`;
+$('homecats').innerHTML=catIds.slice(0,6).map(i=>catBtn(i)).join('');
+
+/* index */
+const sorted=[...ITEMS].sort((a,b)=>coll.compare(a.t,b.t));
+const groups=new Map();sorted.forEach(m=>{const L=letterOf(m.t);if(!groups.has(L))groups.set(L,[]);groups.get(L).push(m)});
+const ALPH='ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVWXYZ'.split('');
+$('letters').innerHTML=ALPH.map(L=>`<button data-l="${L}" ${groups.has(L)?'':'disabled'}>${L}</button>`).join('');
+$('alpha').innerHTML=[...groups.keys()].sort((a,b)=>ALPH.indexOf(a)-ALPH.indexOf(b)).map(L=>`<h3 class="lhead" id="harf-${ALPH.indexOf(L)}">${L}</h3><ul class="list">${groups.get(L).map(m=>row(m)).join('')}</ul>`).join('');
+$('dcount').textContent=ITEMS.length+' madde';
+$('letters').addEventListener('click',e=>{const b=e.target.closest('button[data-l]');if(b)document.getElementById('harf-'+ALPH.indexOf(b.dataset.l))?.scrollIntoView({behavior:'smooth'})});
+
+/* categories */
+let curCat=null;
+function drawCats(){
+ $('allcats').innerHTML=catIds.map(i=>catBtn(i,i===curCat)).join('');
+ if(curCat==null){$('catsec').hidden=true;return}
+ $('catsec').hidden=false;$('catname').textContent=C[curCat].n;
+ $('catsite').href=`${SITE}/?s&e-filter-ecb1f3b-madde_kategori=${C[curCat].s}`;
+ $('catlist').innerHTML=ITEMS.filter(m=>m.c.includes(curCat)).sort((a,b)=>coll.compare(a.t,b.t)).map(m=>row(m)).join('');
+}
+drawCats();
+
+/* search */
+function runSearch(q){
+ $('sq').value=q;const r=search(q);
+ $('shint').textContent=q.trim()?(r.length?`${r.length} sonuç`:'Başlıklarda bulunamadı.'):'Başlık ya da konu adı yaz. Türkçe harfleri yazmasan da bulur.';
+ $('sres').innerHTML=r.map(m=>row(m,q)).join('');
+ $('sfull').innerHTML=q.trim()?`Madde metinlerinin içinde aramak için: <a href="${SITE}/?s=${encodeURIComponent(q.trim())}" target="_blank" rel="noopener">sitede “${esc(q.trim())}” ara</a>`:'';
+}
+$('sq').addEventListener('input',e=>runSearch(e.target.value));
+$('ss').addEventListener('submit',e=>{e.preventDefault();$('sq').blur()});
+$('hs').addEventListener('submit',e=>{e.preventDefault();const q=$('hq').value;location.hash='ara';runSearch(q)});
+runSearch('');
+
+/* saved */
+function drawSaved(){
+ $('favs').innerHTML=fav.map(id=>byId.get(id)).filter(Boolean).map(m=>row(m)).join('')||'<li class="empty">Bir maddeyi açıp yıldıza dokununca burada görünür.</li>';
+ $('favn').textContent=fav.length?fav.length+' madde':'';
+ const h=hist.map(id=>byId.get(id)).filter(Boolean);
+ $('hist').innerHTML=h.map(m=>row(m)).join('')||'<li class="empty">Açtığın maddeler burada listelenir.</li>';
+ $('contsec').hidden=!h.length;$('cont').innerHTML=h.slice(0,3).map(m=>row(m)).join('');
+}
+$('clr').addEventListener('click',()=>{hist=[];store.set('aa_hist',hist);drawSaved();toast('Geçmiş temizlendi')});
+drawSaved();
+
+/* font size */
+function setFs(s){document.documentElement.style.setProperty('--fs',s+'px');store.set('aa_fs',s);[...$('fs').children].forEach(b=>b.classList.toggle('on',+b.dataset.s===s))}
+setFs(store.get('aa_fs',17));
+$('fs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setFs(+b.dataset.s)});
+
+/* detail sheet */
+const ico={star:'<svg viewBox="0 0 24 24" fill="FILL" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 3 2.8 5.8 6.2.9-4.5 4.4 1 6.3L12 17.5l-5.5 2.9 1-6.3L3 9.7l6.2-.9z"/></svg>',
+ out:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>'};
+let open=null;
+function openM(id){
+ const m=byId.get(id);if(!m)return;open=id;
+ hist=[id,...hist.filter(x=>x!==id)].slice(0,50);store.set('aa_hist',hist);drawSaved();
+ const isF=fav.includes(id);
+ const rel=ITEMS.filter(x=>x.id!==id).map(x=>[x.c.filter(c=>m.c.includes(c)).length,x]).filter(x=>x[0]>0).sort((a,b)=>b[0]-a[0]||b[1].d.localeCompare(a[1].d)).slice(0,5).map(x=>x[1]);
+ const cite=`${m.t}. Alevi Ansiklopedisi, ${fdate(m.d)}. ${url(id)}`;
+ $('pn').innerHTML=`<div class="grab"></div>
+ <h2 id="mt">${esc(m.t)}</h2>
+ <div class="meta">Yayın: ${fdate(m.d)}</div>
+ <div class="chips">${m.c.map(i=>`<button class="chip" data-cat="${i}">${esc(C[i].n)}</button>`).join('')}</div>
+ <div class="row" style="margin-top:18px">
+ <a class="btn pri" href="${url(id)}" target="_blank" rel="noopener">${ico.out}Maddeyi oku</a>
+ <button class="btn" id="favb" aria-pressed="${isF}">${ico.star.replace('FILL',isF?'currentColor':'none')}${isF?'Kaydedildi':'Kaydet'}</button>
+ </div>
+ <div class="row" style="margin-top:8px">
+ <a class="btn" href="${pdf(id)}" target="_blank" rel="noopener">PDF</a>
+ <button class="btn" id="cpl">Bağlantıyı kopyala</button>
+ <button class="btn" id="cpc">Kaynak bilgisini kopyala</button>
+ </div>
+ ${rel.length?`<h4>Benzer konulardan</h4><ul class="list">${rel.map(x=>row(x)).join('')}</ul>`:''}
+ <div class="note">Metin, yazar bilgisi, özet ve kaynakça Alevi Ansiklopedisi'nin sitesinde açılır. Kaynak: <a href="${url(id)}" target="_blank" rel="noopener">aleviansiklopedisi.com</a></div>`;
+ $('sheet').classList.add('on');document.body.style.overflow='hidden';
+ $('favb').onclick=()=>{fav=fav.includes(id)?fav.filter(x=>x!==id):[id,...fav];store.set('aa_fav',fav);drawSaved();toast(fav.includes(id)?'Favorilere eklendi':'Favorilerden çıkarıldı');openM(id)};
+ $('cpl').onclick=()=>copy(url(id),'Bağlantı kopyalandı');
+ $('cpc').onclick=()=>copy(cite,'Kaynak bilgisi kopyalandı');
+ if(location.hash!=='#madde-'+id){if(location.hash.startsWith('#madde-'))history.replaceState(null,'','#madde-'+id);else{history.pushState(null,'','#madde-'+id);pushed=true}}
+}
+let pushed=false;
+function closeM(){if(!open)return;open=null;$('sheet').classList.remove('on');document.body.style.overflow='';if(location.hash.startsWith('#madde-')){if(pushed){pushed=false;history.back()}else history.replaceState(null,'','#'+curView)}}
+async function copy(t,msg){try{await navigator.clipboard.writeText(t);toast(msg)}catch(e){toast('Kopyalanamadı: '+t)}}
+$('bd').addEventListener('click',closeM);
+addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
+
+/* clicks */
+document.addEventListener('click',e=>{
+ const it=e.target.closest('[data-id]');if(it){openM(+it.dataset.id);return}
+ const c=e.target.closest('[data-cat]');if(c){const i=+c.dataset.cat;if(open){open=null;$('sheet').classList.remove('on');document.body.style.overflow=''}curCat=(curCat===i&&location.hash==='#kategoriler')?null:i;history.replaceState(null,'','#kategoriler');route();drawCats();$('catsec').hidden||$('catsec').scrollIntoView({behavior:'smooth'})}
+});
+$('rnd').addEventListener('click',()=>openM(ITEMS[Math.floor(Math.random()*ITEMS.length)].id));
+
+/* routing */
+const VIEWS=['kesfet','ara','dizin','kategoriler','kayitli'];let curView='kesfet';
+function route(){
+ const h=location.hash.slice(1);
+ if(h.startsWith('madde-')){const id=+h.slice(6);if(open!==id)openM(id);return}
+ if(open){open=null;pushed=false;$('sheet').classList.remove('on');document.body.style.overflow=''}
+ const v=VIEWS.includes(h)?h:'kesfet';const changed=v!==curView;curView=v;
+ VIEWS.forEach(x=>$('v-'+x).classList.toggle('on',x===v));
+ [...$('tabs').children].forEach(a=>a.classList.toggle('on',a.dataset.v===v));
+ if(changed){scrollTo(0,0);if(v==='ara')setTimeout(()=>$('sq').focus(),50)}
+}
+addEventListener('hashchange',route);
+// a madde in the hash on first load opens over the home view
+{const h=location.hash.slice(1);if(h.startsWith('madde-')){$('v-kesfet').classList.add('on');$('tabs').children[0].classList.add('on')}else{curView='';}}
+route();
+}
+</script>
+</body>
+</html>
