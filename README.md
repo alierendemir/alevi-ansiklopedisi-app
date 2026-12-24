@@ -14,18 +14,25 @@ Wikipedia'nın Android uygulaması ([wikimedia/apps-android-wikipedia](https://g
 - **Keşfet:** Günün maddesi, son eklenen maddeler, rastgele madde.
 - **Madde kartı:** Yayın tarihi, konular, benzer konulardan maddeler, sitede okuma, PDF, bağlantı ve kaynak bilgisini kopyalama.
 - **Kayıtlı:** Favoriler ve okuma geçmişi (yalnızca tarayıcıda, `localStorage` ile saklanır).
+- **İndir tuşu:** Tarayıcı izin veriyorsa uygulamayı doğrudan kurar (PWA). İzin vermiyorsa Android Chrome ve iPhone Safari için ana ekrana ekleme adımlarını gösterir.
 - **Görünüm:** Yazı boyutu ayarı, telefonun açık ya da koyu temasını izleyen renkler, alt sekme çubuğu.
 
 ## Nasıl çalışır
 
 - `index.html`: Uygulamanın tamamı (HTML, CSS, JavaScript). Derleme adımı ya da bağımlılık yoktur.
 - `data.js`: Madde dizini. Her madde için yalnızca kimlik numarası, yayın tarihi, başlık ve konu kimlikleri bulunur.
+- `manifest.webmanifest`, `icon-*.png`: Telefona uygulama olarak kurulum için ad, renk ve simgeler.
+- `sw.js`: Uygulama dosyalarını önbelleğe alan service worker. Kurulumdan sonra dizin, arama, favoriler ve geçmiş internetsiz çalışır.
 
 Dizin, sitenin açık WordPress REST API'sinden (`/wp-json/wp/v2/maddeler` ve `/wp-json/wp/v2/madde_kategori`) 24 Aralık 2026'da alındı: 122 madde, 12 konu. Konu başına madde sayıları API'deki sayılarla karşılaştırılıp doğrulandı.
 
 Bir maddeye dokununca sitedeki asıl sayfa `https://www.aleviansiklopedisi.com/?post_type=maddeler&p=<id>` adresiyle açılır, WordPress bu adresi maddenin kalıcı bağlantısına yönlendirir.
 
 Çalıştırmak için `index.html` dosyasını bir tarayıcıda açmak yeterlidir.
+
+### Telefona kurulum
+
+Tam kurulum (PWA) için dosyaların HTTPS üzerinden kendi adresinde sunulması gerekir, örneğin GitHub Pages ya da herhangi bir statik barındırma. O adreste Chrome "Uygulamayı yükle" seçeneğini sunar ve İndir tuşu kurulum penceresini açar. Claude sayfası içinde ya da dosya olarak açıldığında tarayıcı kurulum penceresini açmaz, bu durumda İndir tuşu ana ekrana ekleme adımlarını gösterir.
 
 ## Sınırlar
 

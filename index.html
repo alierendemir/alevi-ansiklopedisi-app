@@ -4,7 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Alevi Ansiklopedisi Okuyucu</title>
-<meta name="claude:search" content="Alevi Ansiklopedisi maddelerini telefonda aramak, alfabetik dizinde ve kategorilerde gezmek için mobil bir okuyucu uygulaması. Rastgele madde, günün maddesi, favoriler ve okuma geçmişi sunar, maddeleri ansiklopedinin kendi sitesinde açar. Koyu kırmızı ve kömür renkli, altta sekme çubuğu olan bir ansiklopedi uygulaması görünümündedir.">
+<meta name="claude:search" content="Alevi Ansiklopedisi maddelerini telefonda aramak, alfabetik dizinde ve kategorilerde gezmek için mobil bir okuyucu uygulaması. Rastgele madde, günün maddesi, favoriler, okuma geçmişi ve telefona kurmak için bir İndir tuşu sunar, maddeleri ansiklopedinin kendi sitesinde açar. Koyu kırmızı ve kömür renkli, altta sekme çubuğu olan bir ansiklopedi uygulaması görünümündedir.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#201d1d">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@600;700&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -24,6 +28,8 @@ header.top{background:var(--char);color:#f4ede6;position:sticky;top:0;z-index:5}
 header.top .wrap{display:flex;align-items:center;gap:12px;height:56px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Alegreya,serif;font-weight:700;font-size:19px;letter-spacing:.01em}
 .brand svg{width:30px;height:30px;flex:none}
+.bt{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.brand{min-width:0}
+@media(max-width:380px){.brand{font-size:17px}}
 .top .sp{flex:1}
 .ib{background:none;border:0;min-width:44px;height:44px;border-radius:22px;display:grid;place-items:center;color:#f4ede6}
 .ib svg{width:22px;height:22px}
@@ -89,6 +95,13 @@ nav.tabs a.on{color:var(--red);font-weight:700}
 .seg{display:flex;gap:6px}
 .seg button{min-width:52px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:700}
 .seg button.on{background:var(--red);color:#fff;border-color:var(--red)}
+.dl{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px;border-radius:20px;border:0;background:var(--gold);color:#1c1a1a;font-weight:700;font-size:15px}
+.dl svg{width:18px;height:18px}
+.steps{margin:8px 0 0;padding-inline-start:22px}.steps li{margin:6px 0}
+.dlcard{display:flex;gap:14px;align-items:center;background:var(--char);color:#f4ede6;border-radius:16px;padding:16px}
+.dlcard img{width:56px;height:56px;border-radius:14px;flex:none}
+.dlcard p{margin:2px 0 0;font-size:15px;color:#d8ccc4}
+.dlcard div{flex:1}
 footer{padding:30px 0 20px;color:var(--mute);font-size:14px}
 @media(min-width:900px){.cats{grid-template-columns:repeat(2,minmax(0,1fr))}.split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px}}
 @media(prefers-reduced-motion:no-preference){.sheet.on .pn{animation:up .22s ease-out}@keyframes up{from{transform:translateY(40px);opacity:.4}}}
@@ -96,8 +109,9 @@ footer{padding:30px 0 20px;color:var(--mute);font-size:14px}
 </head>
 <body>
 <header class="top"><div class="wrap">
-<a class="brand" href="#kesfet"><svg viewBox="-50 -50 100 100" aria-hidden="true"><g fill="none" stroke="#d9a441" stroke-width="4"><rect x="-30" y="-30" width="60" height="60"/><rect x="-30" y="-30" width="60" height="60" transform="rotate(45)"/><circle r="11"/></g></svg>Alevi Ansiklopedisi</a>
+<a class="brand" href="#kesfet"><svg viewBox="-50 -50 100 100" aria-hidden="true"><g fill="none" stroke="#d9a441" stroke-width="4"><rect x="-30" y="-30" width="60" height="60"/><rect x="-30" y="-30" width="60" height="60" transform="rotate(45)"/><circle r="11"/></g></svg><span class="bt">Alevi Ansiklopedisi</span></a>
 <span class="sp"></span>
+<button class="dl" id="dlb" aria-label="Uygulamayı indir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span id="dlt">İndir</span></button>
 <button class="ib" id="rnd" aria-label="Rastgele madde" title="Rastgele madde"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg></button>
 </div></header>
 
@@ -139,6 +153,7 @@ footer{padding:30px 0 20px;color:var(--mute);font-size:14px}
 </div></div>
 
 <div class="view" id="v-kayitli"><div class="wrap">
+<section><div class="dlcard"><img src="icon-192.png" alt=""><div><b>Uygulamayı telefona indir</b><p>Ana ekranına simge olarak ekle, tek dokunuşla aç.</p></div><button class="dl" id="dlb2">İndir</button></div></section>
 <section><div class="sh"><h2>Favoriler</h2><span class="hint" id="favn"></span></div><ul class="list" id="favs"></ul></section>
 <section><div class="sh"><h2>Okuma geçmişi</h2><button id="clr">Temizle</button></div><ul class="list" id="hist"></ul></section>
 <section><div class="sh"><h2>Yazı boyutu</h2></div><div class="seg" id="fs"><button data-s="15">A−</button><button data-s="17">A</button><button data-s="20">A+</button><button data-s="23">A++</button></div>
@@ -321,6 +336,33 @@ document.addEventListener('click',e=>{
  const c=e.target.closest('[data-cat]');if(c){const i=+c.dataset.cat;if(open){open=null;$('sheet').classList.remove('on');document.body.style.overflow=''}curCat=(curCat===i&&location.hash==='#kategoriler')?null:i;history.replaceState(null,'','#kategoriler');route();drawCats();$('catsec').hidden||$('catsec').scrollIntoView({behavior:'smooth'})}
 });
 $('rnd').addEventListener('click',()=>openM(ITEMS[Math.floor(Math.random()*ITEMS.length)].id));
+
+
+/* install */
+let deferred=null;
+const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const embedded=(()=>{try{return window.self!==window.top}catch(e){return true}})();
+if('serviceWorker' in navigator&&!embedded&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('dlt').textContent='Yükle'});
+addEventListener('appinstalled',()=>{deferred=null;$('dlt').textContent='Kurulu';toast('Uygulama ana ekrana eklendi')});
+if(standalone())$('dlt').textContent='Kurulu';
+async function install(){
+ if(standalone()){toast('Uygulama zaten kurulu');return}
+ if(deferred){deferred.prompt();try{const r=await deferred.userChoice;if(r.outcome==='accepted')toast('Kuruluyor…')}catch(e){}deferred=null;return}
+ const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+ open=-1;
+ $('pn').innerHTML=`<div class="grab"></div><h2 id="mt">Uygulamayı telefona indir</h2>
+ ${embedded?'<div class="note" style="margin-top:4px">Bu sayfa şu an Claude’un içinde açık. Telefona eklemek için sayfanın bağlantısını Chrome’da aç, sonra aşağıdaki adımları izle.</div>':''}
+ <h4>${ios?'iPhone (Safari)':'Android (Chrome)'}</h4>
+ <ol class="steps">${ios
+  ?'<li>Sayfayı Safari’de aç.</li><li>Alttaki Paylaş düğmesine dokun.</li><li>“Ana Ekrana Ekle”yi seç.</li><li>“Ekle”ye dokun.</li>'
+  :'<li>Sayfayı Chrome’da aç.</li><li>Sağ üstteki ⋮ menüsüne dokun.</li><li>“Uygulamayı yükle” ya da “Ana ekrana ekle”yi seç.</li><li>“Yükle” ya da “Ekle”ye dokun. Simge ana ekranında görünür.</li>'}</ol>
+ <div class="note">Madde listesi, arama, favoriler ve geçmiş internetsiz de çalışır. Maddeleri okumak için internet gerekir, çünkü maddeler ansiklopedinin sitesinde açılır.</div>
+ <div class="row" style="margin-top:16px"><button class="btn" id="dlclose">Tamam</button></div>`;
+ $('sheet').classList.add('on');document.body.style.overflow='hidden';
+ $('dlclose').onclick=()=>{open=null;$('sheet').classList.remove('on');document.body.style.overflow=''};
+}
+$('dlb').addEventListener('click',install);$('dlb2').addEventListener('click',install);
 
 /* routing */
 const VIEWS=['kesfet','ara','dizin','kategoriler','kayitli'];let curView='kesfet';
